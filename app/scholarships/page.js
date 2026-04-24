@@ -9,7 +9,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { SCHOLARSHIPS, CATEGORIES, STATES, COURSES } from "@/lib/scholarships";
 import { winProbability } from "@/lib/matchScore";
 
-// Lazy-load modal — only needed when user clicks a card
+
 const ScholarshipModal = dynamic(() => import("@/components/ScholarshipModal"), { ssr: false });
 
 export default function ScholarshipsPage() {
@@ -52,7 +52,7 @@ export default function ScholarshipsPage() {
     }).catch(() => {});
   };
 
-  // Compute win probability ONCE per scholarship, cached until profile changes
+
   const wpScores = useMemo(() => {
     const map = new Map();
     if (!user?.profile?.category) return map;
@@ -124,7 +124,7 @@ export default function ScholarshipsPage() {
       </div>
 
       <div className="scholarships-layout">
-        {/* ── Sidebar ──────────────────────────────── */}
+        {}
         <aside
           className={`scholarships-sidebar ${!showFilters ? "mobile-hidden" : ""}`}
         >
@@ -231,7 +231,7 @@ export default function ScholarshipsPage() {
           )}
         </aside>
 
-        {/* ── Main Content ─────────────────────────── */}
+        {}
         <main>
           {matchedScholarships.length > 0 && (
             <div className="reco-section">
@@ -297,8 +297,8 @@ export default function ScholarshipsPage() {
 
           {displayCount < otherScholarships.length && (
             <div style={{ textAlign: "center", marginTop: 24, paddingBottom: 24 }}>
-              <button 
-                className="btn btn-primary" 
+              <button
+                className="btn btn-primary"
                 onClick={() => setDisplayCount(d => d + 20)}
               >
                 Load More

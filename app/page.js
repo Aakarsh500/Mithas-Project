@@ -120,7 +120,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* ── Community Teaser ───────────────────────── */}
+      {}
       <div className="section container" style={{ paddingTop: 0 }}>
         <div
           className="community-teaser"

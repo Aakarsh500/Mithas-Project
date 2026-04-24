@@ -25,7 +25,7 @@ export async function PUT(request) {
 }
 
 export async function POST(request) {
-  // Toggle saved scholarship
+
   try {
     const userId = request.headers.get("x-user-id");
     if (!userId) {
@@ -50,7 +50,7 @@ export async function POST(request) {
 }
 
 export async function PATCH(request) {
-  // Update document checklist
+
   try {
     const userId = request.headers.get("x-user-id");
     if (!userId) {

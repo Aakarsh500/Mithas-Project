@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { Icon } from "./Icons";
 import { winProbability } from "@/lib/matchScore";
 
-// Persist checked docs to localStorage keyed by scholarship id
+
 function loadCheckedDocs(id) {
   if (typeof window === "undefined") return {};
   try {
@@ -22,7 +22,7 @@ export default function ScholarshipModal({ scholarship, user, onSave, onClose })
 
   const [checkedDocs, setCheckedDocs] = useState(() => loadCheckedDocs(scholarship.id));
 
-  // Sync to localStorage on every change
+
   useEffect(() => {
     saveCheckedDocs(scholarship.id, checkedDocs);
   }, [checkedDocs, scholarship.id]);
@@ -49,7 +49,7 @@ export default function ScholarshipModal({ scholarship, user, onSave, onClose })
   const docs = scholarship.documents || [];
   const checkedCount = Object.values(checkedDocs).filter(Boolean).length;
 
-  // ── Win Probability Breakdown ───────────────────────
+
   const renderWpBreakdown = () => {
     if (!wp || !user?.profile) return null;
     const factors = [];
@@ -116,7 +116,7 @@ export default function ScholarshipModal({ scholarship, user, onSave, onClose })
       <div className="modal fade-in" style={{ maxWidth: 640 }}>
         <button className="modal-close" onClick={onClose}><Icon.close /></button>
 
-        {/* Header Badge */}
+        {}
         <div style={{ marginBottom: 8 }}>
           {wp && wp.score >= 70 && (
             <span className="badge badge-teal" style={{ marginBottom: 8, display: "inline-block" }}>
@@ -141,7 +141,7 @@ export default function ScholarshipModal({ scholarship, user, onSave, onClose })
           by {scholarship.provider}
         </p>
 
-        {/* Quick Info Grid */}
+        {}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 20 }}>
           {[
             ["💰 Amount", amountLabel + "/year"],
@@ -171,7 +171,7 @@ export default function ScholarshipModal({ scholarship, user, onSave, onClose })
           {scholarship.description}
         </p>
 
-        {/* Documents Roadmap */}
+        {}
         {docs.length > 0 && (
           <div className="docs-roadmap">
             <div className="docs-roadmap-header">
@@ -197,10 +197,10 @@ export default function ScholarshipModal({ scholarship, user, onSave, onClose })
           </div>
         )}
 
-        {/* Win Probability Breakdown */}
+        {}
         {wp && wp.score > 0 && renderWpBreakdown()}
 
-        {/* Win Probability Bar */}
+        {}
         {wp && wp.score > 0 && (
           <div style={{ marginBottom: 20 }}>
             <div className="progress-row">
@@ -216,7 +216,7 @@ export default function ScholarshipModal({ scholarship, user, onSave, onClose })
           </div>
         )}
 
-        {/* Bottom Actions */}
+        {}
         <div className="flex gap-3" style={{ marginTop: 16 }}>
           <a href={scholarship.link} target="_blank" rel="noreferrer" className="btn btn-primary" style={{ flex: 1, justifyContent: "center" }}>
             Apply Now <Icon.arrow />

@@ -40,7 +40,7 @@ function ScholarshipCard({ scholarship, user, onSave, onClick }) {
     >
       {wp && wp.score >= 70 && <div className="rec-badge">✦ High Chance</div>}
 
-      {/* ── Top Row: Name + Amount ─────────────── */}
+      {}
       <div className="schol-card-header">
         <div style={{ flex: 1, minWidth: 0 }}>
           <div className="schol-name">{scholarship.name}</div>
@@ -49,7 +49,7 @@ function ScholarshipCard({ scholarship, user, onSave, onClick }) {
         <div className="schol-amount">{amountLabel}</div>
       </div>
 
-      {/* ── Tags ──────────────────────────────── */}
+      {}
       <div className="schol-meta">
         <span className="badge badge-blue">{scholarship.category}</span>
         <span className="badge badge-orange">
@@ -58,7 +58,7 @@ function ScholarshipCard({ scholarship, user, onSave, onClick }) {
         <span className="badge badge-teal">{scholarship.course}</span>
       </div>
 
-      {/* ── Info Row: Deadline + Docs ─────────── */}
+      {}
       <div className="schol-info-row">
         <span className={`schol-deadline ${deadlineUrgent ? "urgent" : ""}`}>
           <Icon.calendar />
@@ -75,7 +75,7 @@ function ScholarshipCard({ scholarship, user, onSave, onClick }) {
         )}
       </div>
 
-      {/* ── Footer: Win Prob + Actions ────────── */}
+      {}
       <div className="schol-card-footer" onClick={(e) => e.stopPropagation()}>
         {wp && wp.score > 0 ? (
           <div className="schol-wp-inline" style={{ color: wpColor }}>
@@ -112,7 +112,7 @@ function ScholarshipCard({ scholarship, user, onSave, onClick }) {
 }
 
 export default memo(ScholarshipCard, (prev, next) => {
-  // Only re-render if the scholarship, save state, or profile fields change
+
   return (
     prev.scholarship.id === next.scholarship.id &&
     prev.user?.saved?.includes(prev.scholarship.id) === next.user?.saved?.includes(next.scholarship.id) &&

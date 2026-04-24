@@ -9,12 +9,12 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Restore user from localStorage on mount
+
     const stored = localStorage.getItem("scholarspot_user");
     if (stored) {
       try {
         const parsed = JSON.parse(stored);
-        // Verify the user is still valid by calling /api/auth/me
+
         fetch("/api/auth/me", {
           headers: { "x-user-id": String(parsed.id) },
         })
@@ -28,7 +28,7 @@ export function AuthProvider({ children }) {
             }
           })
           .catch(() => {
-            // Use cached data if API fails
+
             setUser(parsed);
           })
           .finally(() => setLoading(false));
@@ -84,7 +84,7 @@ export function AuthProvider({ children }) {
         localStorage.setItem("scholarspot_user", JSON.stringify(data.user));
       }
     } catch {
-      // ignore
+
     }
   };
 

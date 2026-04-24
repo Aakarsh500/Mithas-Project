@@ -33,7 +33,7 @@ export default function CommunityPage() {
         setScholarships(data.scholarships);
       }
     } catch {
-      // ignore
+
     }
     setLoading(false);
   };
@@ -120,7 +120,7 @@ export default function CommunityPage() {
     <div className="section container fade-in">
       {toast && <Toast message={toast} onClose={() => setToast(null)} />}
 
-      {/* ── Header ──────────────────────────────── */}
+      {}
       <div className="community-hero">
         <div className="community-hero-bg" />
         <div style={{ position: "relative" }}>
@@ -163,7 +163,7 @@ export default function CommunityPage() {
         </div>
       </div>
 
-      {/* ── Create Form ────────────────────────── */}
+      {}
       {showCreate && user && (
         <div className="community-create-card">
           <h3
@@ -311,7 +311,7 @@ export default function CommunityPage() {
         </div>
       )}
 
-      {/* ── Stats ──────────────────────────────── */}
+      {}
       <div className="community-stats">
         <div className="community-stat">
           <div className="community-stat-value">{scholarships.length}</div>
@@ -339,7 +339,7 @@ export default function CommunityPage() {
         </div>
       </div>
 
-      {/* ── Grid ───────────────────────────────── */}
+      {}
       {loading ? (
         <div style={{ textAlign: "center", padding: 60, color: "var(--text2)" }}>
           Loading community scholarships...

@@ -1,18 +1,18 @@
 export default function Loading() {
   return (
     <div className="section container fade-in">
-      {/* Header */}
+      {}
       <div className="section-header">
         <div className="skeleton" style={{ width: 220, height: 32 }} />
       </div>
 
       <div className="scholarships-layout">
-        {/* Sidebar skeleton */}
+        {}
         <aside className="scholarships-sidebar">
           <div className="skeleton" style={{ height: 360, borderRadius: 12 }} />
         </aside>
 
-        {/* Cards grid skeleton */}
+        {}
         <main>
           <div className="skeleton" style={{ width: 180, height: 16, marginBottom: 16 }} />
           <div className="schol-grid">

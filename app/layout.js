@@ -3,7 +3,7 @@ import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import ClientLayout from "./client-layout";
 
-// Self-hosted, non-render-blocking font loading via next/font
+
 const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],

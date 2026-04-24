@@ -9,12 +9,12 @@ import { useAuth } from "@/components/AuthProvider";
 import { SCHOLARSHIPS, CATEGORIES, STATES, COURSES } from "@/lib/scholarships";
 import { winProbability } from "@/lib/matchScore";
 
-// Lazy-load modal — only needed when user clicks a card
+
 import ScholarshipModal from "@/components/ScholarshipModal";
 
-// ── Document inference engine ─────────────────────────
-// Infers required documents based on each scholarship's eligibility criteria.
-// WHY each document: keyed to the scholarship property that triggers it.
+
+
+
 function inferDocuments(savedScholarships) {
   const docMap = {};
 
@@ -32,35 +32,35 @@ function inferDocuments(savedScholarships) {
   savedScholarships.forEach((s) => {
     const tags = s.tags || [];
 
-    // ── Universal documents (required by all govt/private scholarship portals) ──
+
     addDoc("Aadhar Card / ID Proof", s, "Required for identity verification on all scholarship portals");
     addDoc("Mark Sheets (Latest)", s, "Academic records required to verify eligibility criteria");
     addDoc("Passport Size Photographs", s, "Required for application form submission");
     addDoc("Bank Account Details / Passbook", s, "Required for direct benefit transfer (DBT) of scholarship amount");
 
-    // ── Income-based (only when scholarship has an income ceiling) ──
+
     if (s.income > 0) {
       addDoc("Income Certificate", s, `Scholarship requires family income ≤ ₹${s.income.toLocaleString()}/year`);
     }
 
-    // ── Category-specific (only when scholarship targets a specific category) ──
+
     if (s.category === "SC") addDoc("SC Caste Certificate", s, "Scholarship is reserved for Scheduled Caste students");
     else if (s.category === "ST") addDoc("ST Caste Certificate", s, "Scholarship is reserved for Scheduled Tribe students");
     else if (s.category === "OBC") addDoc("OBC / Non-Creamy Layer Certificate", s, "Scholarship is reserved for OBC (NCL) students");
     else if (s.category === "Minority") addDoc("Minority Community Certificate", s, "Scholarship is reserved for minority community students");
     else if (s.category === "Differently-abled") addDoc("Disability Certificate (≥40%)", s, "Scholarship requires proof of ≥40% disability");
 
-    // ── State-specific (only when scholarship requires domicile) ──
+
     if (s.state !== "All India") {
       addDoc("Domicile Certificate", s, `Scholarship requires domicile of ${s.state}`);
     }
 
-    // ── Course-specific ──
+
     if (s.course === "Engineering" || s.course === "Medical") {
       addDoc("College/Institution Admission Letter", s, `Required to confirm enrollment in ${s.course} program`);
     }
 
-    // ── Tags-based (scholarship-specific requirements) ──
+
     if (tags.includes("defence")) addDoc("Ex-Serviceman / CAPF Certificate", s, "Scholarship is for wards of defence/paramilitary personnel");
     if (tags.includes("women") || tags.includes("girls")) addDoc("Gender Declaration / ID", s, "Scholarship is specifically for female students");
     if (tags.includes("gate") || tags.includes("jrf")) addDoc("GATE / NET Score Card", s, "Scholarship requires GATE/NET qualification");
@@ -69,7 +69,7 @@ function inferDocuments(savedScholarships) {
     if (tags.includes("research") || tags.includes("fellowship")) addDoc("Research Proposal / Synopsis", s, "Fellowship requires a research plan submission");
   });
 
-  // Convert to sorted array by earliest deadline
+
   return Object.entries(docMap)
     .map(([name, data]) => ({
       name,
@@ -177,7 +177,7 @@ export default function ProfilePage() {
       return updatedUser;
     });
 
-    // Fire-and-forget API call
+
     fetch("/api/profile", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-user-id": String(userId) },
@@ -198,7 +198,7 @@ export default function ProfilePage() {
         body: JSON.stringify({ checklist: { [docName]: updated[docName] } }),
       });
     } catch {
-      // Silently fail — local state is still updated
+
     }
   };
 
@@ -581,7 +581,7 @@ export default function ProfilePage() {
         </div>
       )}
 
-      {/* ── Roadmap Tab ────────────────────────────── */}
+      {}
       {tab === "roadmap" && (
         <div>
           {savedSchols.length === 0 ? (
@@ -601,7 +601,7 @@ export default function ProfilePage() {
             </div>
           ) : (
             <>
-              {/* Progress Overview */}
+              {}
               <div className="roadmap-overview">
                 <div className="roadmap-overview-left">
                   <Icon.roadmap />
@@ -652,7 +652,7 @@ export default function ProfilePage() {
                 ℹ️ Documents are inferred from each scholarship&apos;s <strong>eligibility criteria</strong> (category, income ceiling, state domicile, course type, and special tags). The deadline shown is the <strong>earliest application deadline</strong> among scholarships requiring that document. Always verify requirements on the official scholarship portal.
               </div>
 
-              {/* Timeline */}
+              {}
               <div className="roadmap-timeline">
                 {roadmapDocs.map((doc, i) => {
                   const isCompleted = !!checklist[doc.name];

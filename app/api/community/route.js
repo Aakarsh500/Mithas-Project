@@ -26,7 +26,7 @@ export async function POST(request) {
 
     const body = await request.json();
 
-    // Toggle interest
+
     if (body.action === "interest") {
       const result = toggleCommunityInterest(body.scholarshipId, Number(userId));
       if (result.error) {
@@ -35,7 +35,7 @@ export async function POST(request) {
       return NextResponse.json({ scholarship: result.scholarship });
     }
 
-    // Create new community scholarship
+
     const {
       name,
       amount,

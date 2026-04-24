@@ -36,7 +36,7 @@ export default function AdminPage() {
   }, [authLoading, user, router]);
 
   useEffect(() => {
-    // Fetch students
+
     fetch("/api/users")
       .then((r) => r.json())
       .then((data) => {

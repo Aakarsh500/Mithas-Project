@@ -15,7 +15,7 @@ function Navbar() {
     window.location.href = "/";
   }, [logout]);
 
-  // Don't render navbar on auth page
+
   if (pathname === "/auth") return null;
 
   return (
