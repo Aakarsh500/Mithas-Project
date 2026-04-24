@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Admin",
+    "email": "admin@scholarspot.com",
+    "password": "admin123",
+    "role": "admin",
+    "profile": {},
+    "saved": [],
+    "applied": [],
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": 1776875199920,
+    "name": "Aakarsh",
+    "email": "aakarsh024@gmail.com",
+    "password": "1234",
+    "role": "student",
+    "profile": {
+      "dob": "2001-01-01",
+      "category": "General",
+      "state": "Delhi",
+      "course": "Engineering",
+      "income": 10,
+      "cgpa": 1,
+      "college": "college",
+      "phone": "1234567890"
+    },
+    "saved": [],
+    "applied": [],
+    "createdAt": "2026-04-22T16:26:39.920Z",
+    "checklist": {
+      "Aadhar Card / ID Proof": false,
+      "Gender Declaration / ID": false
+    }
+  }
+]
